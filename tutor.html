@@ -3,6 +3,35 @@
 <body><a class="skip" href="#conversation">Skip to lesson</a><main>
 <nav aria-label="Project navigation"><a href="index.html">Tarantula / Loptr Lab</a><a href="index.html#find-fit">Find your fit</a><a href="index.html#learn">Learn</a><a href="index.html#build">Build</a><a href="mentor-prompt.md" download>Download mentor prompt</a></nav>
 <header><p class="eyebrow">LOPTR LAB / MUSIC LEARNING</p><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><img src="assets/johnson.jpeg" alt="Johnson’s red rabbit emblem" width="80" height="80"><h1>Johnson</h1></div><p>Explore a teaching approach before a professional engagement. Today’s source lesson: <strong>Tarantula</strong>. Try one exercise, reflect on the method and decide what fits your own learning.</p><p class="small">An independent, scripted educational demo. Johnson is not Ren or a producer speaking to you. No endorsement, booking, contract or professional engagement is created by trying this lesson.</p></header>
+<section class="studio" aria-labelledby="producer-studio-title" id="producer-studio">
+<p class="eyebrow">SO YOU WANNA WORK WITH REN?</p><h2 id="producer-studio-title">Johnson production studio</h2>
+<p>Learn a transferable production skill, then develop your own original brief. The five periods below are a learning framework, not verified descriptions of Ren's studio techniques.</p>
+<form id="producer-form">
+<label for="producer-era">Choose a learning era</label><select id="producer-era" name="era">
+<option value="early">2010–2014 · Busking and ensemble foundations</option>
+<option value="solo">2015–2018 · Resourceful solo recording</option>
+<option value="band">2019–2021 · Ensemble and narrative structure</option>
+<option value="breakthrough">2022–2023 · Dynamic contrast and storytelling</option>
+<option value="collab" selected>2024–2026 · Collaboration and concept projects</option>
+</select><p id="producer-context" aria-live="polite"></p>
+<label for="producer-idea">Your original story or musical idea</label><textarea id="producer-idea" rows="3" maxlength="1000" required placeholder="Describe the feeling, story or message you want to communicate."></textarea>
+<label for="producer-role">Your role</label><select id="producer-role"><option>Songwriter</option><option>Vocalist</option><option>Producer / beatmaker</option><option>Instrumentalist</option><option>Visual storyteller</option></select>
+<label for="producer-pulse">Tempo for your own sketch (BPM)</label><input id="producer-pulse" type="number" min="60" max="160" value="96" required>
+<label for="producer-tools">Available tools</label><select id="producer-tools"><option>Voice or tapping only</option><option>iPad / phone</option><option>DAW or instrument</option><option>Sonic Pi</option></select>
+<label for="producer-change">Compare one production choice</label><select id="producer-change"><option value="space">Arrangement density: sparse vs layered</option><option value="rhythm">Rhythm: even vs displaced</option><option value="dynamics">Dynamics: steady vs contrasting</option></select>
+<div class="controls"><button type="submit">Create two original sketch options</button></div>
+</form>
+<p class="small">This local, rule-based studio creates an editable brief and optional synthesized instrumental examples, not AI-generated songs, Ren recordings or voices. Nothing is sent to a provider. Audio is optional.</p>
+<div id="producer-result" hidden>
+<h3>Compare your options</h3><p id="producer-exercise"></p>
+<label for="producer-brief">Your editable production brief</label><textarea id="producer-brief" rows="12"></textarea>
+<div class="controls"><button type="button" id="producer-a">Play A</button><button type="button" id="producer-b">Play B</button><button type="button" id="producer-stop">Stop audio</button></div>
+<label for="producer-reflect">Which option serves your goal, and why?</label><textarea id="producer-reflect" rows="3" maxlength="1000"></textarea>
+<div class="controls"><button type="button" id="producer-export">Export brief and reflection</button></div></div>
+<p id="producer-status" role="status"></p>
+<p class="small">Listening references: <a href="https://www.youtube.com/@RenMakesMusic/videos" target="_blank" rel="noopener">Official video archive</a> · <a href="https://renmakesmusic.bandcamp.com/music" target="_blank" rel="noopener">Official release catalog</a> · <a href="https://www.officialcharts.com/artist/53929/ren/" target="_blank" rel="noopener">Official Charts</a>. Artist explanations require checked timestamps; catalog dates and listening observations do not establish studio methods.</p>
+<noscript><p>The production studio needs JavaScript. The original lesson and mentor instructions remain available.</p></noscript>
+</section>
 <div class="layout"><section class="studio" aria-labelledby="lesson-title"><div class="lesson-head"><h2 id="lesson-title">Tarantula lesson</h2><span id="progress">Choose a focus</span></div>
 <div id="conversation" role="log" aria-label="Conversation with Johnson" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
 <div id="choices" aria-label="Suggested responses"></div>
