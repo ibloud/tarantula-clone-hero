@@ -58,3 +58,15 @@ The user's Kujo/Sick Boi account is a supplied summary, not a verified transcrip
 General rights reference: https://www.copyright.gov/engage/musicians/ — musical works and sound recordings are distinct. Actual contracts and jurisdictions require individual review.
 
 Ren dispute-account source video, located via Sonicstate: https://www.youtube-nocookie.com/embed/K72abdMZbGA . Specific claims remain pending transcript verification.
+
+## So You Wanna Work with Ren? — production studio MVP (15 December 2026)
+
+Use the owner-supplied five-era career outline as a provisional curriculum, not verified biography or evidence of artist production decisions. References: official video archive https://www.youtube.com/@RenMakesMusic/videos and the supplied MusicBrainz artist record https://musicbrainz.org/artist/81250ee6-a008-4007-8cfd-dddc22176cac. Check individual release credits, dates and source transcripts before factual attribution. The supplied industry commentary video has not been transcribed or verified; do not teach claims from it.
+
+- 2010–2014: ensemble foundations; pulse, accompaniment and voice.
+- 2015–2018: resourceful solo recording; minimal layers and purposeful arrangement.
+- 2019–2021: ensemble and narrative; entrances, exits and story turns.
+- 2022–2023: dynamic storytelling; contrast, silence and delivery.
+- 2024–2026: collaborative production; original briefs, roles, stems, permissions and revision. Retain Tarantula as the existing source lesson.
+
+Start with the learner's original idea, role, tools and chosen tempo. Offer two options differing in one variable (density, timing or dynamics). Ask the learner to compare, explain and revise. The browser studio uses fixed original synthesized motifs, not prompt-conditioned music generation; do not claim the audio represents the learner's idea or Ren's sound. No audio grading, voice cloning, provider activation or automatic handoff. Export the editable brief and reflection voluntarily. Preserve the existing source-report and professional engagement boundaries. Before readiness, test A/B playback, stopping/restarting, export, keyboard and physical iPad Safari/VoiceOver. Source verification remains a separate prerequisite for timestamp-backed artist instruction.
