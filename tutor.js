@@ -51,3 +51,18 @@ $('a').addEventListener('click',()=>play(false));$('b').addEventListener('click'
 $('export').addEventListener('click',()=>{const blob=new Blob([$('brief').value+'\n\nReflection: '+$('reflect').value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='johnson-production-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Brief export requested.');});
 window.addEventListener('pagehide',stop);
 })();
+
+/* Manual beta-test handoff: no network calls, account linking or provider API. */
+(()=>{
+const el=id=>document.getElementById(id);
+const output=el('songcode-brief'),copy=el('songcode-copy'),status=el('songcode-status');
+function clear(){output.value='';copy.disabled=true;status.textContent='Prepare a fresh test brief after updating your sketch.';}
+el('producer-form').addEventListener('submit',clear);
+el('producer-form').addEventListener('input',clear);
+el('producer-brief').addEventListener('input',clear);
+el('songcode-prepare').addEventListener('click',()=>{
+ if(el('producer-result').hidden||!el('producer-brief').value.trim()){status.textContent='Create a Johnson sketch first.';return;}
+ output.value=['SONGCODE ALPHA — ORIGINAL MUSIC TEST',el('producer-brief').value,'Create two editable instrumental versions using only original material. Hold tempo, motif and other variables constant; change only the named comparison. Explain the changed notes, timing, layers or dynamics in plain language. Retain the code and record whether supported exports preserve the changes. No artist imitation or third-party audio.','Test: compare musical clarity, reproducibility, keyboard/VoiceOver access and export availability. Record actual results, not assumed features.'].join('\n\n');copy.disabled=false;status.textContent='Review the text before sharing it with Songcode. Nothing has been transmitted.';
+});
+copy.addEventListener('click',async()=>{try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(output.value);status.textContent='Copied. Paste manually in Songcode if you choose.';}catch{output.focus();output.select();status.textContent='Automatic copying unavailable. Select and copy the text manually.';}});
+})();
