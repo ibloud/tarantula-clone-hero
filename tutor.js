@@ -56,12 +56,13 @@ window.addEventListener('pagehide',stop);
 (()=>{
 const el=id=>document.getElementById(id);
 const output=el('songcode-brief'),copy=el('songcode-copy'),status=el('songcode-status');
+let dirty=true;
 function clear(){output.value='';copy.disabled=true;status.textContent='Prepare a fresh test brief after updating your sketch.';}
-el('producer-form').addEventListener('submit',clear);
-el('producer-form').addEventListener('input',clear);
+el('producer-form').addEventListener('submit',()=>{dirty=!el('producer-idea').value.trim()||!el('producer-form').checkValidity();clear();});
+el('producer-form').addEventListener('input',()=>{dirty=true;clear();});
 el('producer-brief').addEventListener('input',clear);
 el('songcode-prepare').addEventListener('click',()=>{
- if(el('producer-result').hidden||!el('producer-brief').value.trim()){status.textContent='Create a Johnson sketch first.';return;}
+ if(dirty||el('producer-result').hidden||!el('producer-brief').value.trim()){status.textContent='Create a Johnson sketch first.';return;}
  output.value=['SONGCODE ALPHA — ORIGINAL MUSIC TEST',el('producer-brief').value,'Create two editable instrumental versions using only original material. Hold tempo, motif and other variables constant; change only the named comparison. Explain the changed notes, timing, layers or dynamics in plain language. Retain the code and record whether supported exports preserve the changes. No artist imitation or third-party audio.','Test: compare musical clarity, reproducibility, keyboard/VoiceOver access and export availability. Record actual results, not assumed features.'].join('\n\n');copy.disabled=false;status.textContent='Review the text before sharing it with Songcode. Nothing has been transmitted.';
 });
 copy.addEventListener('click',async()=>{try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(output.value);status.textContent='Copied. Paste manually in Songcode if you choose.';}catch{output.focus();output.select();status.textContent='Automatic copying unavailable. Select and copy the text manually.';}});
