@@ -1,8 +1,58 @@
 <!doctype html>
-<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Johnson • Tarantula music lesson</title><link rel="stylesheet" href="tutor.css"><script src="tutor.js" defer></script></head>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Johnson — Music Production Tutor &amp; Tarantula Lesson | Loptr Lab</title>
+<meta name="description" content="Learn rhythm, vocal delivery and arrangement with Johnson. Compare original production sketches, explore music as code, and prepare for human collaboration at your own pace.">
+<link rel="canonical" href="https://ibloud.github.io/tarantula-clone-hero/tutor.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Loptr Lab">
+<meta property="og:title" content="Johnson — Music Production Tutor &amp; Tarantula Lesson | Loptr Lab">
+<meta property="og:description" content="Learn rhythm, vocal delivery and arrangement with Johnson. Compare original production sketches, explore music as code, and prepare for human collaboration at your own pace.">
+<meta property="og:url" content="https://ibloud.github.io/tarantula-clone-hero/tutor.html">
+<meta property="og:image" content="https://ibloud.github.io/tarantula-clone-hero/assets/social-preview.png">
+<meta property="og:image:alt" content="Tarantula community learning project artwork">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Johnson — Music Production Tutor &amp; Tarantula Lesson | Loptr Lab">
+<meta name="twitter:description" content="Learn rhythm, vocal delivery and arrangement with Johnson. Compare original production sketches, explore music as code, and prepare for human collaboration at your own pace.">
+<meta name="twitter:image" content="https://ibloud.github.io/tarantula-clone-hero/assets/social-preview.png">
+<link rel="stylesheet" href="tutor.css"><script src="tutor.js" defer></script></head>
 <body><a class="skip" href="#conversation">Skip to lesson</a><main>
 <nav aria-label="Project navigation"><a href="index.html">Tarantula / Loptr Lab</a><a href="index.html#find-fit">Find your fit</a><a href="index.html#learn">Learn</a><a href="index.html#build">Build</a><a href="mentor-prompt.md" download>Download mentor prompt</a></nav>
-<header><p class="eyebrow">LOPTR LAB / MUSIC LEARNING</p><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><img src="assets/johnson.jpeg" alt="Johnson’s red rabbit emblem" width="80" height="80"><h1>Johnson</h1></div><p>Your Ren-inspired music tutor. Today’s lesson: <strong>Tarantula</strong>. Learn from the music and the explanations already shared.</p><p class="small">An independent, scripted conversation demo. Not Ren or an endorsed service.</p></header>
+<header><p class="eyebrow">LOPTR LAB / MUSIC LEARNING</p><div style="display:flex;align-items:center;gap:1rem;flex-wrap:wrap"><img src="assets/johnson.jpeg" alt="Johnson’s red rabbit emblem" width="80" height="80"><h1>Johnson</h1></div><p>Explore a teaching approach before a professional engagement. Today’s source lesson: <strong>Tarantula</strong>. Try one exercise, reflect on the method and decide what fits your own learning.</p><p class="small">An independent, scripted educational demo. Johnson is not Ren or a producer speaking to you. No endorsement, booking, contract or professional engagement is created by trying this lesson.</p></header>
+<section class="studio" aria-labelledby="producer-studio-title" id="producer-studio">
+<p class="eyebrow">SO YOU WANNA WORK WITH REN?</p><h2 id="producer-studio-title">Johnson production studio</h2>
+<p>Learn a transferable production skill, then develop your own original brief. The five periods below are a learning framework, not verified descriptions of Ren's studio techniques.</p>
+<form id="producer-form">
+<label for="producer-era">Choose a learning era</label><select id="producer-era" name="era">
+<option value="early">2010–2014 · Busking and ensemble foundations</option>
+<option value="solo">2015–2018 · Resourceful solo recording</option>
+<option value="band">2019–2021 · Ensemble and narrative structure</option>
+<option value="breakthrough">2022–2023 · Dynamic contrast and storytelling</option>
+<option value="collab" selected>2024–2026 · Collaboration and concept projects</option>
+</select><p id="producer-context" aria-live="polite"></p>
+<label for="producer-idea">Your original story or musical idea</label><textarea id="producer-idea" rows="3" maxlength="1000" required placeholder="Describe the feeling, story or message you want to communicate."></textarea>
+<label for="producer-role">Your role</label><select id="producer-role"><option>Songwriter</option><option>Vocalist</option><option>Producer / beatmaker</option><option>Instrumentalist</option><option>Visual storyteller</option></select>
+<label for="producer-pulse">Tempo for your own sketch (BPM)</label><input id="producer-pulse" type="number" min="60" max="160" value="96" required>
+<label for="producer-tools">Available tools</label><select id="producer-tools"><option>Voice or tapping only</option><option>iPad / phone</option><option>DAW or instrument</option><option>Sonic Pi</option></select>
+<label for="producer-change">Compare one production choice</label><select id="producer-change"><option value="space">Arrangement density: sparse vs layered</option><option value="rhythm">Rhythm: even vs displaced</option><option value="dynamics">Dynamics: steady vs contrasting</option></select>
+<div class="controls"><button type="submit">Create two original sketch options</button></div>
+</form>
+<p class="small">This local, rule-based studio creates an editable brief and optional synthesized instrumental examples, not AI-generated songs, Ren recordings or voices. Nothing is sent to a provider. Audio is optional.</p>
+<div id="producer-result" hidden>
+<h3>Compare your options</h3><p id="producer-exercise"></p>
+<label for="producer-brief">Your editable production brief</label><textarea id="producer-brief" rows="12"></textarea>
+<div class="controls"><button type="button" id="producer-a">Play A</button><button type="button" id="producer-b">Play B</button><button type="button" id="producer-stop">Stop audio</button></div>
+<label for="producer-reflect">Which option serves your goal, and why?</label><textarea id="producer-reflect" rows="3" maxlength="1000"></textarea>
+<div class="controls"><button type="button" id="producer-export">Export brief and reflection</button></div></div>
+<p id="producer-status" role="status"></p>
+<details id="songcode-pilot"><summary>Optional Songcode alpha test — music as code</summary><p>Compare a Johnson exercise with an editable composition in <a href="https://studio.songco.de/" target="_blank" rel="noopener noreferrer">Songcode Studio</a>. Independent testing proposal; no integration or partnership is established.</p>
+<p>Use a fresh original idea. Do not upload an artist recording, Suno output or third-party stems without appropriate permission. The studio below prepares text only; you decide what to share with the external service.</p>
+<label for="songcode-brief">Editable test brief (copy manually if needed)</label><textarea id="songcode-brief" rows="9" readonly></textarea>
+<div class="controls"><button type="button" id="songcode-prepare">Prepare test brief</button><button type="button" id="songcode-copy" disabled>Copy test brief</button></div>
+<p id="songcode-status" role="status"></p>
+<p><a href="docs/SONGCODE-PILOT.md">Testing protocol and feedback criteria</a></p></details>
+
+<p class="small">Listening references: <a href="https://www.youtube.com/@RenMakesMusic/videos" target="_blank" rel="noopener">Official video archive</a> · <a href="https://renmakesmusic.bandcamp.com/music" target="_blank" rel="noopener">Official release catalog</a> · <a href="https://www.officialcharts.com/artist/53929/ren/" target="_blank" rel="noopener">Official Charts</a>. Artist explanations require checked timestamps; catalog dates and listening observations do not establish studio methods.</p>
+<noscript><p>The production studio needs JavaScript. The original lesson and mentor instructions remain available.</p></noscript>
+</section>
 <div class="layout"><section class="studio" aria-labelledby="lesson-title"><div class="lesson-head"><h2 id="lesson-title">Tarantula lesson</h2><span id="progress">Choose a focus</span></div>
 <div id="conversation" role="log" aria-label="Conversation with Johnson" aria-live="polite" aria-relevant="additions" tabindex="0"></div>
 <div id="choices" aria-label="Suggested responses"></div>
@@ -10,5 +60,5 @@
 <noscript><p>Enable JavaScript for the guided conversation, or <a href="mentor-prompt.md">read the complete mentor prompt</a>.</p></noscript></section>
 <aside><section><h2>Listen to the source</h2><a class="source" href="https://www.youtube.com/watch?v=0DTrjpIb4QI" target="_blank" rel="noopener">Tarantula music video <span>Listening reference • opens YouTube</span></a><a class="source" href="https://www.youtube.com/watch?v=8t4wisfnf4M" target="_blank" rel="noopener">Knox Hill &amp; Ren: Tarantula <span>Artist conversation • opens YouTube</span></a><p class="small">Use their published conversation first. Add a timestamp and your own brief paraphrase when you hear a useful explanation. Specific teaching claims and timecodes are awaiting transcript verification.</p></section>
 <section><h2>Beats &amp; release planning</h2><p class="small">Explore permission questions and original stem exercises. The supplied Kujo/Sick Boi breakdown needs source verification; it is not used as a verified transcript.</p><a class="source" href="https://www.youtube-nocookie.com/embed/K72abdMZbGA" target="_blank" rel="noopener">Ren’s Sick Boi dispute account<span>Original source video • transcript verification pending</span></a><a href="https://www.copyright.gov/engage/musicians/" target="_blank" rel="noopener">Copyright Office: musical works and recordings</a><p class="small">A new recording and the underlying composition have separate rights. This lesson helps prepare questions; it does not resolve a contract dispute.</p></section><section><h2>Keep the distinctions clear</h2><dl><dt>Artist explanation</dt><dd>What a named speaker actually says in a source.</dd><dt>Your observation</dt><dd>What you notice while listening.</dd><dt>Tutor exercise</dt><dd>An original activity to help you apply a skill.</dd></dl><p class="small">The tutor responds to your written notes. It does not listen to or grade audio.</p></section>
-<section><h2>Take your lesson with you</h2><p class="small">Replies stay in this tab until you close or reload it. Export a copy to keep your work.</p><button type="button" id="export">Download conversation</button><p id="export-status" role="status" class="small"></p></section></aside></div>
+<section><h2>Before and after engagement</h2><p class="small">Johnson helps you explore learning and producer fit before hiring. Agree any professional scope and terms separately. After engagement, <a href="https://pixie-project-companion-production.up.railway.app/">PIXIE Companion</a> is intended to help you follow approved producer instructions and retain project context; it does not assign a producer or transfer this conversation automatically.</p></section><section><h2>Take your lesson with you</h2><p class="small">Replies stay in this tab until you close or reload it. Export a copy to keep your work.</p><button type="button" id="export">Download conversation</button><p id="export-status" role="status" class="small"></p></section></aside></div>
 <footer>Johnson • Ren-inspired learning • reconstructed example, October 2026 • <a href="mentor-prompt.md">Reusable mentor instructions</a></footer></main></body></html>

@@ -22,9 +22,48 @@ function submit(raw){if(raw==='NEW_FOCUS'){reset();reply.focus();return;}const t
  else{add('Johnson','Reflection recorded. Keep one change for your next attempt, compare it with the previous version, and return to the source when you need to check an artist explanation. This scripted demo records your reflections; it does not grade musical correctness. You can keep reflecting, download this conversation, or start another focus.');options([['Try another focus','NEW_FOCUS']]);update('Lesson reflection complete','Add another reflection, or start a new focus.');}
 }
 // All messages use textContent; student input is never HTML.
-function reset(){stage='focus';track=null;goal='';evidence='';history=[];log.replaceChildren();reply.value='';update('Choose a focus','Choose a focus above, or describe what you want to learn.');add('Johnson','I’m Johnson, your music tutor. What would you like to learn from Tarantula and bring into your own music? Choose a focus. We’ll use published source material, try one original exercise, and reflect on your result.');options(Object.entries(tracks).map(([key,t])=>[t.name,key==='rights'?'beat licensing':key==='space'?'arrangement':key==='voice'?'vocal':'rhythm']));}
+function reset(){stage='focus';track=null;goal='';evidence='';history=[];log.replaceChildren();reply.value='';update('Choose a focus','Choose a focus above, or describe what you want to learn.');add('Johnson','I’m Johnson. Explore a teaching approach and producer fit before an engagement; this lesson does not hire a producer or create a contract. What would you like to learn from Tarantula and bring into your own music? Choose a focus. We’ll use published source material, try one original exercise, and reflect on your result.');options(Object.entries(tracks).map(([key,t])=>[t.name,key==='rights'?'beat licensing':key==='space'?'arrangement':key==='voice'?'vocal':'rhythm']));}
 document.querySelector('#reply-form').addEventListener('submit',event=>{event.preventDefault();submit(reply.value);reply.focus();});
 document.querySelector('#hint').addEventListener('click',()=>add('Johnson',track?track.hint:'Choose one musical skill you want to practice. You can start with rhythm by tapping a pulse while speaking an original line.'));
 document.querySelector('#restart').addEventListener('click',()=>{reset();reply.focus();});
 document.querySelector('#export').addEventListener('click',()=>{const intro='Johnson — Tarantula lesson\nReconstructed scripted example. Student source reports are unverified.\nSources: https://www.youtube.com/watch?v=0DTrjpIb4QI and https://www.youtube.com/watch?v=8t4wisfnf4M\n\n';const blob=new Blob([intro+history.map(m=>m.who+': '+m.text).join('\n\n')],{type:'text/plain;charset=utf-8'});const a=document.createElement('a'),url=URL.createObjectURL(blob);a.href=url;a.download='tarantula-lesson.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);document.querySelector('#export-status').textContent='Conversation download requested.';});
 reset();
+
+/* Original, local production sketches. No artist audio or model connection. */
+(()=>{
+const $=id=>document.getElementById('producer-'+id);
+const eras={
+early:['Ensemble foundations','Compare the relationship between pulse, voice and accompaniment.','Trick the Fox / early busking — supplied curriculum reference.'],
+solo:['Resourceful solo recording','Use a small number of layers; make each serve the intended emotion.','Freckled Angels — supplied curriculum reference.'],
+band:['Ensemble and narrative','Use an entrance, exit or contrasting section to make a story turn audible.','The Big Push / Jenny & Screech — supplied curriculum references.'],
+breakthrough:['Dynamic storytelling','Compare delivery, silence and dynamic contrast across sections.','Hi Ren / Sick Boi — supplied curriculum references.'],
+collab:['Collaboration and concept','Make a shared brief, define musical roles and retain contributor and rights records.','Tarantula / Inpatient — supplied curriculum references.']
+};
+const comparisons={space:['Sparse: pulse and motif','Layered: add a quiet supporting texture'],rhythm:['Even: motif on the pulse','Displaced: shift selected motif attacks off the pulse'],dynamics:['Steady: consistent intensity','Contrast: reduce then restore intensity']};
+let sketch=null,context=null,nodes=[],generation=0;
+function showEra(){$('context').textContent=eras[$('era').value].slice(1).join(' ');}
+function stop(){generation++;for(const node of nodes){try{node.stop();}catch{}}nodes=[];if(context){const c=context;context=null;c.close().catch(()=>{});}}
+function status(t){$('status').textContent=t;}
+$('era').addEventListener('change',showEra);showEra();
+$('form').addEventListener('submit',e=>{e.preventDefault();const idea=$('idea').value.trim(),bpm=Number($('pulse').value);if(!idea||!Number.isFinite(bpm)||bpm<60||bpm>160){status('Enter an original idea and a tempo from 60 to 160.');return;}stop();const era=eras[$('era').value],kind=$('change').value,[a,b]=comparisons[kind];sketch={bpm,kind};$('exercise').textContent=era[1]+' A: '+a+'. B: '+b+'. Listen or tap the comparison, then explain which serves your goal.';$('brief').value=['JOHNSON — ORIGINAL PRE-PRODUCTION BRIEF','Learning focus: '+era[0], 'Reference: '+era[2]+' (not verified process evidence)','Idea: '+idea,'Role: '+$('role').value,'Tools: '+$('tools').value,'Chosen tempo: '+bpm+' BPM (not artist tempo)','Option A: '+a,'Option B: '+b,'Exercise: '+era[1],'Next: choose one option, revise one variable, record what changed.','Rights: original material only; confirm composition, recording, samples, splits and permissions before release.','No artist approval, booking or professional engagement implied.'].join('\n');$('result').hidden=false;status('Two sketch options ready. Play either example or compare the written options.');});
+async function play(variant){if(!sketch)return;stop();const token=generation;const Audio=window.AudioContext||window.webkitAudioContext;if(!Audio){status('Audio is unavailable here. Use the written comparison.');return;}try{const c=new Audio();context=c;await c.resume();if(token!==generation)return;const beat=60/sketch.bpm,start=c.currentTime+.06;function tone(freq,t,d,amp,type='sine'){const osc=c.createOscillator(),g=c.createGain();osc.type=type;osc.frequency.value=freq;g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(amp,t+.015);g.gain.exponentialRampToValueAtTime(.0001,t+d);osc.connect(g);g.connect(c.destination);osc.start(t);osc.stop(t+d+.02);nodes.push(osc);}const motif=[220,261.63,293.66,261.63];for(let i=0;i<16;i++){const t=start+i*beat;const level=variant&&sketch.kind==='dynamics'&&i<8?.35:1;tone(80,t,.12,.12*level);if(i%2===0){const offset=variant&&sketch.kind==='rhythm'&&i%4===2?beat*.5:0;tone(motif[(i/2)%4],t+offset,beat*.42,.09*level,'triangle');}if(variant&&sketch.kind==='space'&&i%4===0)tone(329.63,t,beat*2,.035,'sine');}status('Playing original instrumental sketch '+(variant?'B':'A')+'.');setTimeout(()=>{if(token===generation){stop();status('Sketch finished. Compare your observations.');}},(16*beat+.2)*1000);}catch{if(token===generation){stop();status('Audio could not start. Use the written comparison.');}}}
+$('a').addEventListener('click',()=>play(false));$('b').addEventListener('click',()=>play(true));$('stop').addEventListener('click',()=>{stop();status('Audio stopped.');});
+$('export').addEventListener('click',()=>{const blob=new Blob([$('brief').value+'\n\nReflection: '+$('reflect').value],{type:'text/plain;charset=utf-8'});const url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download='johnson-production-brief.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000);status('Brief export requested.');});
+window.addEventListener('pagehide',stop);
+})();
+
+/* Manual beta-test handoff: no network calls, account linking or provider API. */
+(()=>{
+const el=id=>document.getElementById(id);
+const output=el('songcode-brief'),copy=el('songcode-copy'),status=el('songcode-status');
+let dirty=true;
+function clear(){output.value='';copy.disabled=true;status.textContent='Prepare a fresh test brief after updating your sketch.';}
+el('producer-form').addEventListener('submit',()=>{dirty=!el('producer-idea').value.trim()||!el('producer-form').checkValidity();clear();});
+el('producer-form').addEventListener('input',()=>{dirty=true;clear();});
+el('producer-brief').addEventListener('input',clear);
+el('songcode-prepare').addEventListener('click',()=>{
+ if(dirty||el('producer-result').hidden||!el('producer-brief').value.trim()){status.textContent='Create a Johnson sketch first.';return;}
+ output.value=['SONGCODE ALPHA — ORIGINAL MUSIC TEST',el('producer-brief').value,'Create two editable instrumental versions using only original material. Hold tempo, motif and other variables constant; change only the named comparison. Explain the changed notes, timing, layers or dynamics in plain language. Retain the code and record whether supported exports preserve the changes. No artist imitation or third-party audio.','Test: compare musical clarity, reproducibility, keyboard/VoiceOver access and export availability. Record actual results, not assumed features.'].join('\n\n');copy.disabled=false;status.textContent='Review the text before sharing it with Songcode. Nothing has been transmitted.';
+});
+copy.addEventListener('click',async()=>{try{if(!navigator.clipboard)throw Error('Clipboard unavailable');await navigator.clipboard.writeText(output.value);status.textContent='Copied. Paste manually in Songcode if you choose.';}catch{output.focus();output.select();status.textContent='Automatic copying unavailable. Select and copy the text manually.';}});
+})();
