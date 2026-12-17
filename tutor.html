@@ -43,6 +43,19 @@
 <label for="producer-reflect">Which option serves your goal, and why?</label><textarea id="producer-reflect" rows="3" maxlength="1000"></textarea>
 <div class="controls"><button type="button" id="producer-export">Export brief and reflection</button></div></div>
 <p id="producer-status" role="status"></p>
+<details id="groove-panel">
+<summary>DAW test · Compare two grooves and download WAVs</summary>
+<p>Standalone synthetic exercise. Your lesson answers stay out of the ZIP.</p>
+<p id="groove-brief"></p>
+<div class="controls"><button type="button" id="groove-A">Play straight A</button>
+<button type="button" id="groove-B">Play delayed B</button>
+<button type="button" id="groove-stop">Stop groove</button></div>
+<audio id="groove-audio"></audio>
+<p><a id="groove-save" download="Johnson-groove.zip">Download both WAVs, brief and manifest (ZIP, 1.4 MB)</a></p>
+<p id="groove-status" role="status"></p>
+<p>Use Logic Pro on Mac or GarageBand on iPad. In PIXIE, open Creator session and choose “Bring back a revised mix”. Nothing returns automatically.</p>
+</details>
+<script src="groove.js" defer></script>
 <details id="songcode-pilot"><summary>Optional Songcode alpha test — music as code</summary><p>Compare a Johnson exercise with an editable composition in <a href="https://studio.songco.de/" target="_blank" rel="noopener noreferrer">Songcode Studio</a>. Independent testing proposal; no integration or partnership is established.</p>
 <p>Use a fresh original idea. Do not upload an artist recording, Suno output or third-party stems without appropriate permission. The studio below prepares text only; you decide what to share with the external service.</p>
 <label for="songcode-brief">Editable test brief (copy manually if needed)</label><textarea id="songcode-brief" rows="9" readonly></textarea>

@@ -36,13 +36,38 @@ exercises and prepare a brief. Johnson does not book producers, grant reuse
 rights or speak for artists. Ren is not assumed to participate. Never use his
 recordings as test material.
 
-Today Johnson plays rule-based sketches and exports text. For the proposed
+Today Johnson plays rule-based sketches and exports text. For the synthetic
 file test, skip Songcode and compare synthetic grooves in Logic Pro on Mac
 or GarageBand on iPad. The DAW owns the session, recordings and mix. Neither
 product controls its timeline. The creator chooses and approves what enters
 Loptr Lab’s private PIXIE companion. No private notes or work in progress
 automatically return to Johnson.
 
-The WAV and manifest export is unimplemented. Follow the
-[canonical PIXIE handoff and acceptance test](https://github.com/ibloud/pixie-creator-os/blob/main/docs/artist-workflow.md#johnson-to-daw-to-pixie).
-The sharing hold and review gates still apply.
+Use the [Johnson #10 review build](https://github.com/ibloud/tarantula-clone-hero/pull/10)
+with [PIXIE #75](https://github.com/ibloud/pixie-creator-os/pull/75). Public sites
+may lack these controls.
+
+1. Open `tutor.html#groove-panel`, expand **DAW test** and read or play A and B.
+   Download and extract `Johnson-groove.zip`. Keep the WAVs, brief and manifest
+   together. This fixed exercise excludes your lesson answers.
+2. Start both tracks at bar 1. Compare them solo, revise B and export a new
+   mix with A muted. Keep the originals and editable session.
+3. In PIXIE’s `session.html`, choose **Bring back a revised mix**. Pick the
+   audio and describe one change. Approval replaces the current mix and note.
+   Review, confirm and download the private session JSON before reloading.
+   Keep your audio separately. The sharing hold still applies.
+
+See [the complete walkthrough for both DAWs and session recovery](https://github.com/ibloud/pixie-creator-os/blob/test/synthetic-groove/docs/artist-workflow.md#try-both-products)
+and [PIXIE’s canonical specification and acceptance test](https://github.com/ibloud/pixie-creator-os/blob/test/synthetic-groove/docs/artist-workflow.md#johnson-to-daw-to-pixie).
+
+## Help test or develop the pilot
+
+Read the [participation terms](../README.md#loptr-lab-mission-and-participation)
+and [shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_INSTRUCTIONS.md).
+Check existing issues and the paired drafts before proposing work.
+Follow [local setup and reporting instructions](https://github.com/ibloud/pixie-creator-os/blob/test/synthetic-groove/docs/artist-workflow.md#help-develop-the-handoff).
+For Johnson, run `node --test tests/*.test.js` with Node 24. A useful first
+contribution is a regression test in `tests/groove.test.js` that opens the ZIP
+and checks both WAV names against the manifest. Report playback or alignment
+issues on Johnson #10 and private return or recovery issues on PIXIE #75.
+Use synthetic examples and leave personal material out of reports.

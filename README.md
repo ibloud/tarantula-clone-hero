@@ -17,7 +17,7 @@ A custom, community-focused Clone Hero chart for the hard-hitting track **"Taran
 
 ## Johnson: explore before a professional engagement
 
-[Johnson ↔ DAW ↔ PIXIE pilot](docs/SONGCODE-PILOT.md#try-the-exercise-in-a-daw) covers the proposed file workflow.
+[Johnson ↔ DAW ↔ PIXIE pilot](docs/SONGCODE-PILOT.md#try-the-exercise-in-a-daw) shows how to take two grooves into your DAW and return a mix to PIXIE. [Help test or develop the pilot](docs/SONGCODE-PILOT.md#help-test-or-develop-the-pilot).
 
 Johnson is the pre-hire educational and producer-fit experience. A prospective
 student can explore a teaching approach and creative methods, reflect on whether
