@@ -36,13 +36,13 @@ exercises and prepare a brief. Johnson does not book producers, grant reuse
 rights or speak for artists. Ren is not assumed to participate. Never use his
 recordings as test material.
 
-Today Johnson plays rule-based sketches and exports text. For the proposed
+Today Johnson plays rule-based sketches and exports text. For the synthetic
 file test, skip Songcode and compare synthetic grooves in Logic Pro on Mac
 or GarageBand on iPad. The DAW owns the session, recordings and mix. Neither
 product controls its timeline. The creator chooses and approves what enters
 Loptr Lab’s private PIXIE companion. No private notes or work in progress
 automatically return to Johnson.
 
-The WAV and manifest export is unimplemented. Follow the
+Open [Johnson production studio](../tutor.html#groove-panel), expand **DAW test**, then download and extract the ZIP. This fixed exercise excludes personal lesson answers. Follow the
 [canonical PIXIE handoff and acceptance test](https://github.com/ibloud/pixie-creator-os/blob/main/docs/artist-workflow.md#johnson-to-daw-to-pixie).
 The sharing hold and review gates still apply.
