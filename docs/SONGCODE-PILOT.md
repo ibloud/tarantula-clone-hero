@@ -27,3 +27,22 @@ The prior Suno experiment, Independent Variable, tested creative direction and s
 ## Acceptance record
 
 Pending: browser/device tests, actual Songcode alpha session, provider capability and terms confirmation, and feedback from Songcode. Johnson's deterministic original audio is illustrative, not prompt-conditioned generation. The Suno recording is a listening reference only; no reuse rights are granted. No release or artist endorsement is implied.
+
+## Try the exercise in a DAW
+
+A producer configures Johnson for potential collaborators and learners. Use
+approved song references and production explanations to compare original A/B
+exercises and prepare a brief. Johnson does not book producers, grant reuse
+rights or speak for artists. Ren is not assumed to participate. Never use his
+recordings as test material.
+
+Today Johnson plays rule-based sketches and exports text. For the proposed
+file test, skip Songcode and compare synthetic grooves in Logic Pro on Mac
+or GarageBand on iPad. The DAW owns the session, recordings and mix. Neither
+product controls its timeline. The creator chooses and approves what enters
+Loptr Lab’s private PIXIE companion. No private notes or work in progress
+automatically return to Johnson.
+
+The WAV and manifest export is unimplemented. Follow the
+[canonical PIXIE handoff and acceptance test](https://github.com/ibloud/pixie-creator-os/blob/main/docs/artist-workflow.md#johnson-to-daw-to-pixie).
+The sharing hold and review gates still apply.
