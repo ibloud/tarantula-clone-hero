@@ -23,3 +23,30 @@ test('four aligned bars differ only in offbeat hat windows', async () => {
   }
   assert.equal(archive(files).type, 'application/zip');
 });
+
+test('ZIP local entries match the manifest and original payloads', async () => {
+  const files = build();
+  const zip = Buffer.from(await archive(files).arrayBuffer());
+  const entries = new Map();
+  let offset = 0;
+  while (zip.readUInt32LE(offset) === 0x04034b50) {
+    const length = zip.readUInt32LE(offset + 18);
+    const nameLength = zip.readUInt16LE(offset + 26);
+    const extraLength = zip.readUInt16LE(offset + 28);
+    const name = zip.toString('ascii', offset + 30, offset + 30 + nameLength);
+    const start = offset + 30 + nameLength + extraLength;
+    const end = start + length;
+    assert.ok(end <= zip.length, 'entry within archive');
+    assert.equal(entries.has(name), false, 'no duplicate entry');
+    entries.set(name, zip.subarray(start, end));
+    offset = end;
+  }
+  assert.equal(zip.readUInt32LE(offset), 0x02014b50, 'central directory follows entries');
+  assert.deepEqual([...entries.keys()].sort(), Object.keys(files).sort());
+  for (const [name, bytes] of Object.entries(files)) {
+    assert.ok(entries.get(name).equals(Buffer.from(bytes)), name + ' content unchanged');
+  }
+  const manifest = JSON.parse(entries.get('manifest.json'));
+  assert.deepEqual(manifest.files.map(item => item.file), ['A.wav', 'B.wav']);
+  for (const item of manifest.files) assert.ok(entries.has(item.file));
+});
